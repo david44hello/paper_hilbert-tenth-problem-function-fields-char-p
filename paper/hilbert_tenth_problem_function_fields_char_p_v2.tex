@@ -56,11 +56,13 @@ property (with parameters, its existentially definable sets are exactly the comp
 those that are also stable under all field endomorphisms), so that, together with the number-field case, every global field has the
 DPRM property. The proof extends Fehm's recent treatment of rational function fields to curves of arbitrary genus: the pole exclusions
 are local, the witnesses lie in a rational subfield, the counting losses are controlled by the Riemann--Hurwitz formula, and several
-variables reduce to curves.
+variables reduce to curves. To the extent permitted by Mathlib, the main results are verified in Lean.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (all times UTC).\\
-2026-12-18, 14:15 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25385949}{doi:10.5281/zenodo.25385949} (latest version at \href{https://doi.org/10.5281/zenodo.25385948}{doi:10.5281/zenodo.25385948}); GitHub (tag v1): \url{https://github.com/david44hello/paper_hilbert-tenth-problem-function-fields-char-p}}
-\setcounter{footnote}{1}
+2026-12-18, 14:15 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25385949}{doi:10.5281/zenodo.25385949} (latest version at \href{https://doi.org/10.5281/zenodo.25385948}{doi:10.5281/zenodo.25385948}); GitHub (tag v1): \url{https://github.com/david44hello/paper_hilbert-tenth-problem-function-fields-char-p}\\
+2026-12-18, 15:20 UTC --- v2 (this version; Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25387919}{doi:10.5281/zenodo.25387919} (GitHub tag v2 adds the Lean 4 formalization; scope and Lean source in footnote~2).}
+\footnotetext[2]{\raggedright To the extent permitted by Mathlib, the main results are verified in Lean 4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_hilbert-tenth-problem-function-fields-char-p/tree/v2/lean}). Details: taking the curve case of Theorem~A as given (soundness over algebraically closed constant fields and witnesses in $\mathbb F_p(u)$), the definability in Theorem~D by the base-change argument of Remark~6.3 and the reduction of Corollary~B in characteristic $p$ for systems of polynomial equations are verified in Lean 4, together with the five local pole exclusions of Proposition~3.1, the counting of Lemma~4.1 given the Riemann--Hurwitz bound, the polynomial identities of Section~5, the embedding and stability steps of Theorem~6.4, and the reduction of a finite system of polynomial equations to one equation in Corollary~6.6\,(2). The curve case of Theorem~A, Theorem~C, and the undecidability statements are not formalized.}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 Our main contributions are the following.
