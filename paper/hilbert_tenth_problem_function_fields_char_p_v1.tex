@@ -1,0 +1,1159 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Hilbert's Tenth Problem Is Undecidable for Every Function Field of Positive Characteristic}, pdfauthor={Dave Goel}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremAprime}{Theorem A$'$}
+\newtheorem*{corollaryB}{Corollary B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Lring}{\mathcal{L}_{\mathrm{ring}}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\End}{\operatorname{End}}
+\makeatletter\newcommand{\settag}[1]{\def\@currentlabel{#1}}\makeatother
+\renewcommand{\phi}{\varphi}
+\title[Hilbert's tenth problem in positive characteristic]{Hilbert's Tenth Problem Is Undecidable for Every Function Field of Positive Characteristic}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11U05; Secondary 03B25, 12L05, 11R58}
+\keywords{Hilbert's tenth problem, existential definability, Diophantine sets, function fields, positive characteristic, undecidability, DPRM property, finitely generated fields}
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$First version: December 18, 2026.\footnotemark[1]\quad This version: December 18, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove that Hilbert's tenth problem with coefficients in $\Z[t]$ has a negative answer for the function field of every curve, of
+every genus, over every algebraically closed field of positive characteristic (Fehm recently settled genus zero); Eisentr\"ager and
+Shlapentokh called this case the big open question that remained in positive characteristic. More generally, for every function field
+$L$ over any field $k_0$ of characteristic $p$ and every $u\in L$ transcendental over $k_0$, the polynomial ring $\F_p[u]$ is
+existentially definable in $L$ with the parameter $u$, by one formula whose only constants are $0$ and $1$ and which depends only on
+$p$ and a genus bound attached to $L/k_0$. Two consequences complete recent work of others in characteristic zero, for number fields,
+and in positive characteristic for rational function fields and for $q\equiv3\pmod 4$: the existential theory of every infinite
+finitely generated field, in the language of rings without parameters, is undecidable; and every global function field has the DPRM
+property (with parameters, its existentially definable sets are exactly the computably enumerable sets, and without parameters exactly
+those that are also stable under all field endomorphisms), so that, together with the number-field case, every global field has the
+DPRM property. The proof extends Fehm's recent treatment of rational function fields to curves of arbitrary genus: the pole exclusions
+are local, the witnesses lie in a rational subfield, the counting losses are controlled by the Riemann--Hurwitz formula, and several
+variables reduce to curves.
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC).\\
+2026-12-18, 14:15 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25385949}{doi:10.5281/zenodo.25385949} (latest version at \href{https://doi.org/10.5281/zenodo.25385948}{doi:10.5281/zenodo.25385948}); GitHub (tag v1): \url{https://github.com/david44hello/paper_hilbert-tenth-problem-function-fields-char-p}}
+\setcounter{footnote}{1}
+
+\section{Introduction}
+Our main contributions are the following.
+\begin{itemize}[leftmargin=1.5em]
+\item We prove that Hilbert's tenth problem, with coefficients in $\Z[t]$, has a negative answer for the function field of every
+  curve over every algebraically closed field of positive characteristic, in every genus (Theorem~D). This answers the question that
+  Eisentr\"ager and Shlapentokh called ``the big open question that remains'' \cite{ES09}; Fehm had settled the rational case
+  \cite{Feh26}. More generally, the same holds for every function field, in any number of variables, over any field of positive
+  characteristic.
+\item We prove that the existential theory of every infinite finitely generated field, in the language of rings without parameters,
+  is undecidable (Corollary~B). In characteristic zero this follows from recent work of Jaswal and Ryan \cite{JR26b}; we settle the
+  remaining cases of this parameter-free existential question, the function fields of positive characteristic beyond rational
+  function fields, in every genus and every transcendence degree.
+\item For every prime $p$ and every genus bound $g$, we give one existential formula $\varphi_{p,g}(x,u)$, whose only constants are $0$
+  and $1$, that defines
+  $\F_p[u]$ inside $L$ for every $u$ transcendental over the constants, uniformly over all function fields $L$ of curves of genus at
+  most $g$ over arbitrary fields of characteristic $p$ (Theorem~A), and we extend it to every finitely generated field of
+  characteristic $p$ (Theorem~A$'$).
+\item We prove that every global function field has the DPRM property: its Diophantine sets with parameters are exactly its
+  computably enumerable sets, and its parameter-free Diophantine sets are exactly the computably enumerable sets stable under every
+  field endomorphism (Theorem~C). With the number-field case, due to \cite{BB26b,JR26a}, this completes the DPRM property for all
+  global fields.
+\end{itemize}
+
+\subsection{Background}
+Hilbert's tenth problem asked for an algorithm deciding whether a polynomial equation with integer coefficients has an integer
+solution. Building on work of Davis, Putnam and Robinson, Matiyasevich showed in 1970 that the Diophantine subsets of $\Z^n$ are
+exactly the computably enumerable ones (the DPRM theorem), so no such algorithm exists. The same question can be asked over any ring
+$R$: is the existential theory $\Th_\exists(R)$, the set of existential sentences true in $R$, decidable? For a field the most
+natural version uses the language of rings $\Lring=\{+,-,\cdot,0,1\}$ alone, without parameters, since then the question depends only
+on the field.
+
+Over polynomial rings in positive characteristic, Denef \cite{Den79} proved undecidability, and Demeyer \cite{Dem07} proved the
+DPRM property for $\F_q[t]$. For rational function fields $\F_q(t)$, Pheidas \cite{Phe91} (odd $q$) and Videla \cite{Vid94} (even $q$)
+proved that the existential theory in the language with a constant for $t$ is undecidable; Shlapentokh and Eisentr\"ager extended
+undecidability with suitable coefficients to global function fields, and Kim--Roush \cite{KR92} and Eisentr\"ager--Shlapentokh
+\cite{ES17} to function fields over constant fields not containing an algebraically closed subfield, with some finitely generated
+ring of coefficients; Daans \cite[Thm.~1.4]{Daa25} showed that the coefficient ring $\Z[t]$ suffices for any transcendental $t$.
+Eisentr\"ager and Shlapentokh also proved that the full first-order theory of every function field of positive characteristic is
+undecidable without parameters (\cite{ES09} for $p>2$, \cite{ES17} in general). The parameter-free existential question for $\F_q(t)$
+stayed open; it is Question~8 of the Oberwolfach problem list \cite{KP16} and Question~1.1 of Daans \cite{Daa25}.
+
+In the last three months these questions were settled in two directions. Over $\Q$, the integers were shown to be Diophantine
+\cite{Ope26,BB26a}, so $\Q$ has the DPRM property; this was extended to every number field \cite{BB26b,JR26a}, and Jaswal and Ryan
+showed that the integers are Diophantine without parameters in every field finitely generated over $\Q$ \cite{JR26b}. In positive
+characteristic, Fehm \cite{Feh26}, with the companion \cite{FptB}, gave a uniform existential definition of $\F_q[u]$ in $\F_q(t)$
+for all nonconstant $u$, which settles the parameter-free existential question and the DPRM property for rational function fields;
+and Pasten and Vidaux \cite{PV26} proved the DPRM property with parameters for every global function field whose constant field has
+$q\equiv3\pmod 4$ elements. What remained open was positive characteristic beyond these cases: without parameters, curves of positive genus over $\F_q$ for
+general $q$ and function fields in several variables; and, even with a parameter $t$, function fields of curves of positive genus over
+algebraically closed fields of positive characteristic \cite{ES09,BDD25}. This paper treats all of them.
+
+\subsection{Statements}
+Throughout, $\Lring=\{+,-,\cdot,0,1\}$ and ``existential formula'' means an existential $\Lring$-formula without parameters.
+\begin{theoremA}\settag{A}\label{thm:curve}
+For every prime $p$ and every integer $g\ge0$ there is an existential $\Lring$-formula $\varphi_{p,g}(x,u)$ without parameters with
+the following property. Let $L$ be the function field of a smooth projective geometrically integral curve of genus at most $g$ over a
+field $k_0$ of characteristic $p$. Then for all $x,u\in L$ with $u$ transcendental over $k_0$,
+\[
+  L\models\varphi_{p,g}(x,u)\iff x\in\F_p[u].
+\]
+Moreover, for $x\in\F_p[u]$ the existential witnesses can be chosen in $\F_p(u)$.
+\end{theoremA}
+\begin{theoremAprime}\settag{A$'$}\label{thm:Aprime}
+For every finitely generated field $L$ of characteristic $p$ and positive transcendence degree there is $g=g(L)$ such that
+$L\models\varphi_{p,g}(x,u)\iff x\in\F_p[u]$ for all $x,u\in L$ with $u$ transcendental over $\F_p$. (Proved as
+Theorem~\ref{thm:trdeg}.)
+\end{theoremAprime}
+\begin{corollaryB}\settag{B}\label{cor:B}
+For every infinite finitely generated field $K$, the existential $\Lring$-theory $\Th_\exists(K)$ is undecidable.
+\end{corollaryB}
+\begin{theoremC}
+\settag{C}\label{thm:Cintro}
+Let $K$ be a global function field, with a fixed computable presentation, and let $X\subseteq K^m$. Then $X$ is existentially
+definable in $K$ with parameters if and only if $X$ is computably enumerable; and $X$ is existentially definable in $K$ without
+parameters if and only if $X$ is computably enumerable and $\sigma(X)\subseteq X$ for every field endomorphism $\sigma$ of $K$.
+(Proved as Theorem~\ref{thm:C}.)
+\end{theoremC}
+
+\begin{theoremD}\settag{D}\label{thm:Dintro}
+Let $k_0$ be any field of characteristic $p>0$ and $L$ a finitely generated field extension of $k_0$ of positive transcendence degree.
+There is $g=g(L,k_0)$ such that $L\models\varphi_{p,g}(x,u)\iff x\in\F_p[u]$ for all $x,u\in L$ with $u$ transcendental over $k_0$. In
+particular, for every $t\in L$ transcendental over $k_0$, the ring $\F_p[t]$ is existentially definable in $L$ with the parameter $t$,
+and no algorithm decides whether a polynomial with coefficients in $\Z[t]$ has a zero in $L$. This applies to the function field of
+every curve over every algebraically closed field of characteristic $p$. (Proved as Corollary~\ref{cor:D}.)
+\end{theoremD}
+
+\subsection{Strategy and relation to earlier work}
+Fehm's proof for $\F_q(t)$ has two layers. An existential \emph{pole predicate} $\Phi_u(b)$ is constructed in \cite{FptB}: whenever
+it holds, every pole of $b$ at a place where $u$ is regular has order divisible by a fixed prime $\ell$; and it holds for every
+$b\in\F_p[u]$ when $u$ is nonconstant. On top of it, \cite[\S2]{Feh26} reads off integers from orders at simple points of fibres and
+codes arithmetic, using a uniform existential test for Frobenius orbits and counting arguments specific to the projective line. We
+make three observations.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item The \emph{exclusion} half of each of the five constructions of $\Phi_u(b)$ in \cite{FptB} is a parity or congruence argument at
+  a single place, valid in the completion of any function field; only the \emph{existence} half uses global arithmetic (Selmer groups
+  and Tate--Shafarevich groups of isotrivial Jacobians). Since $\F_p(u)\subseteq K$, the witnesses produced over the rational field
+  $\F_p(u)$ remain witnesses in $K$. Replacing the genus-zero Frobenius test by the genus-$G$ test of Daans \cite[Lemma~4.2]{Daa25},
+  the predicate works in every function field of genus at most $G$.
+\item The counting in \cite[\S2]{Feh26} uses the projective line only through the number of ramified points in fibres. For a
+  separable map of degree $D$ from a curve of genus $g$, the Riemann--Hurwitz formula bounds this number by $2D+2g-2$, so the loss
+  per unit of degree is bounded in terms of the genus, and the arguments go through with enlarged constants.
+\item For transcendence degree at least two we do not specialize the field. Instead we restrict a fixed tuple of existential
+  witnesses to general complete-intersection curves on a projective model, which have a fixed genus by Bertini's theorem, and conclude
+  with a finite-list argument; this gives Theorem~A$'$. Over arbitrary constant fields (Theorem~D) we instead base-change to curves
+  over algebraically closed fields (Remark~\ref{rem:upward}).
+\end{enumerate}
+Jaswal and Ryan's characteristic-zero argument \cite{JR26b} also combines the Riemann--Hurwitz formula with a predicate excluding
+poles of odd order; our route is its positive-characteristic counterpart, built on \cite{Feh26,FptB}. Pasten and Vidaux \cite{PV26}
+prove more than DPRM in their case: $\F_q(t)$ is Diophantine in every finite separable extension with constant field $\F_q$, for
+$q\equiv3\pmod 4$; our Theorem~C covers all $q$ and adds the parameter-free classification. Sun \cite{Sun26} gives three-unknown
+definitions of complements of rings of $S$-integers in every global function field, a different question.
+
+\section{Preliminaries}\label{sec:prelim}
+A \emph{function field of a curve} over a field $k_0$ is the function field $L=k_0(C)$ of a smooth projective geometrically
+integral curve $C/k_0$; its genus is that of $C$. Places of $L$ correspond to closed points of $C$, and $v$ denotes the normalized
+discrete valuation at a place, with $v(0)=+\infty$. An element $u\in L$ is \emph{nonconstant} if it is transcendental over $k_0$.
+Formulas are existential $\Lring$-formulas; ``without parameters'' means that no constant symbols other than $0,1$ occur. An
+existential formula true in a subfield is true in every overfield, so witnesses found in $\F_p(u)\subseteq L$ serve in $L$.
+
+We use two inputs from the literature. The first is Daans's uniform existential test for Frobenius relations in bounded genus
+\cite[Lemma~4.2]{Daa25}: for every $g$ there is an existential formula $\varphi_g(a,b)$ that holds in every function field of a curve of
+genus at most $g$ whenever one of $a,b$ is a nonnegative Frobenius iterate of the other, and that conversely forces such a relation
+unless both $a$ and $b$ are constants. The second is the structure of Fehm's reduction \cite[\S2]{Feh26}, which we re-prove for curves in \S\S4--5, of the definition of $\F_p[u]$ to a binary
+existential predicate $\Phi_u(b)$ and a prime $\ell$ with the two properties stated in \cite[\S1, (i)--(ii)]{Feh26}, whose five
+constructions are in \cite{FptB}.
+
+\section{Pole tests on curves of bounded genus}\label{sec:poles}
+
+Fix a prime $p$, a nonnegative integer $g$, and write $k=\mathbb F_p$.
+Throughout this section let $K=\kappa(C)$ be the function field of a smooth
+projective geometrically integral curve of genus at most $g$ over an
+algebraically closed field $\kappa$ of characteristic $p$.
+Valuations at points of $C$ have value group $\mathbb Z$.
+We put $v(0)=+\infty$.
+By \cite[Lemma~4.2]{Daa25} there is an existential ring formula
+$\varphi_g(a,b)$ with the following properties. It holds if one entry
+is a nonnegative iterate of Frobenius applied to the other. Conversely,
+if it holds, then either there is such a relation or both entries are in
+$\kappa$. In particular
+\[
+  \varphi_g(u,s),\quad v(u)\geq 0 \quad\Longrightarrow\quad v(s)\geq 0.
+\]
+
+\begin{proposition}\label{prop:poles}
+There are a prime $\ell\ne p$ and a parameter-free existential ring
+formula $\Phi_u(b)$ depending only on $p,g$ such that
+\begin{enumerate}
+\item If $\Phi_u(b)$ holds, $v(u)\geq 0$ and $v(b)<0$, then
+$\ell\mid v(b)$.
+\item If $u\notin\kappa$ and $b\in k[u]$, then $\Phi_u(b)$ holds.
+\end{enumerate}
+We may take $\ell<p$ for odd $p$, and $\ell=3$ for $p=2$.
+In the second assertion witnesses may be taken in $k(u)$.
+\end{proposition}
+
+\begin{proof}
+Use the five formulas in \cite[Sections~2.3--2.7]{FptB},
+replacing their symmetric Frobenius test $\varphi_0(u,s)$ by
+$\varphi_g(u,s)$. For the positive assertion use those original
+formulas in the rational field $k(r)$ at $u=r$, $b=P(r)$ with
+$P\in k[T]$. The results giving witnesses, in the order below, are
+\cite[Propositions~2.16, 2.22, 2.30, 2.46 and 2.61]{FptB}.
+As $r$ is nonconstant the original test forces a genuine Frobenius
+relation, so the new test holds already in $k(r)$ by Daans's lemma.
+All witnesses transfer under the embedding $k(r)\to K$, $r\mapsto u$,
+even for inseparable $u$. Thus all arithmetic existence results are used
+only over the rational function field over the prime field.
+
+We check the reverse implication directly in $K$. The two tests using
+a finite \'etale algebra of rank $m$ quantify a monic degree-$m$
+polynomial with invertible derivative in its quotient algebra, and
+elements of that algebra in the power basis. Equations there are
+coefficient equations after monic division. Units are certified by
+inverses. If $\ell\nmid m$, some field factor over the completion $K_v$
+has degree prime to $\ell$. Its normalized valuation $v'$ restricts to
+$e v$ with $\ell\nmid e$. Indeed $K_v$ is complete discretely valued
+with algebraically closed residue field $\kappa$, so the residue
+degree is one and the extension degree equals $e$. To see this, the
+integral closure in that factor is finite free of rank the extension
+degree. Reducing it modulo a uniformizer of $K_v$ and filtering by powers
+of the maximal ideal gives $e$ successive quotients of dimension one
+over $\kappa$.
+We can choose the factor separately in each algebra.
+
+In each test keep all the nonvanishing conditions of the original
+formula. Suppose $v(u)\geq0$, $v(b)<0$ and $\ell\nmid v(b)$. The chosen
+$s$ is integral at $v$, so $c=b+s^\ell$ satisfies $v(c)=v(b)$.
+
+\paragraph{The three quadratic tests.}
+Here $\ell=2$. In characteristic three put $D=c$, and in the other
+two cases put $D=c^{p^2}-c$. In each case $v(D)$ is negative and odd.
+The parameters $\lambda_i=D\pm D^3w_i^4$ have negative odd valuation,
+since for $w_i\ne0$ the two orders differ by
+$2v(D)+4v(w_i)\ne0$. The plus sign is used in the first and third
+cases below, the minus sign in the second.
+
+\begin{enumerate}
+\item For $p=3$, use \cite[(2.5), Lemma~2.13]{FptB}.
+The required equation is $cz^2=f_{\lambda_1}(X)f_{\lambda_2}(Y)$
+with $z\ne0$ and $f_\lambda(X)=(1+\lambda^2)X^4+X+1$.
+For a nonzero argument of order $n\leq0$ the leading term strictly
+dominates. For $n>0$ its order $2v(\lambda)+4n$ is nonzero and
+$X+1$ is a unit. The value always has even order, including at zero.
+This contradicts the odd order on the left.
+\item For $p>3$ and $p\equiv2\bmod 3$, use the same equation with
+$f_\lambda(X)=-\lambda^2 X^4/12+\lambda X^2+X+1$,
+as in \cite[(2.8), Lemma~2.17]{FptB}.
+For a nonzero argument the orders are $2a,a,n,0$ with
+$a=v(\lambda)+2n$ odd. For $n\leq0$ the minimum is $2a$, and for
+$n>0$ it is uniquely $2a$ or $0$. Again both values have even order.
+\item For $p\equiv7\bmod 12$ use
+\cite[(2.10), Lemma~2.23]{FptB}. The two equations in \'etale
+algebras of rank $p$ are
+$\delta Y_i^2=c^{i-1} f_{\lambda_i}(X_i)$ with
+$f_\lambda(X)=\lambda^2X^{p+1}+X^p+2X+1$, $i=1,2$.
+In the chosen odd-degree factors the leading term strictly dominates
+when $v'(X)\leq0$. At positive finite order the lower terms sum to a
+unit and the order of the leading term is $2\bmod 4$.
+Thus both polynomial values have even order, also at zero.
+Since the ramification indices are odd, the first equation forces
+$v(\delta)$ even and the second forces it odd.
+\end{enumerate}
+
+\paragraph{The remaining two tests.}
+Now $\lambda_i=c(1+cw_i^\ell)^\ell$ has negative order congruent
+to $v(c)$ modulo $\ell$, since $v(cw_i^\ell)$ cannot be zero.
+\begin{enumerate}
+\item For $p\equiv1\bmod12$ take a prime $\ell\mid(p+1)/2$,
+so $5\leq\ell<p$. In \cite[(2.12)--(2.13), Lemma~2.31]{FptB}
+the equations are
+$\delta Y_i^\ell=c^{2(i-1)} f_{\lambda_i}(X_i)$ for $i=1,2$,
+with $f_\lambda(X)=\lambda X^{p+1}+X^p+2X+1$ and \'etale ranks
+$(\ell-1)(p-1)+1\equiv3\bmod\ell$. For $v'(X)\leq0$ the
+leading term strictly dominates, and at positive finite order its
+order cannot be zero while the lower terms sum to a unit. Thus
+$v'(f_\lambda(X))$ is $0$ or $ev(c)$ modulo $\ell$, also at zero.
+Dividing by $ev(c)$ modulo $\ell$ puts $v(\delta)/v(c)$ in both
+$\{0,1\}$ and $\{2,3\}$, an impossibility.
+\item For $p=2$ take $\ell=3$. The three equations in $K$ from
+\cite[(2.14)--(2.15), Lemma~2.47]{FptB} are
+$\delta y_i^3=c^{i-1} f_{\lambda_i}(x_i)$ with
+$f_\lambda(X)=\lambda X^3+X^2+1$. The same comparison of the
+leading term against the lower terms gives order $0$ or $v(c)$
+modulo three. Now $v(\delta)/v(c)$ belongs to each of
+$\{0,1\},\{1,2\},\{2,0\}$ in $\mathbb F_3$, again impossible.
+\end{enumerate}
+This proves the local exclusion in every characteristic.
+\end{proof}
+
+\section{Depth and height with a genus bound}\label{sec:depth}
+We retain the notation of Section~\ref{sec:poles}, in particular
+$K=\kappa(C)$, $k=\mathbb F_p$ and the pole predicate $\Phi$.
+We adapt \cite[Sections~2.1--2.4]{Feh26} to curves.
+Put
+\[
+ H=4+4g,\qquad Q=p^s\geq 10H+25,\qquad
+ g_Q(T)=T^Q-T,\qquad
+ \epsilon=\begin{cases}1 & p>2,\\2 & p=2.\end{cases}
+\]
+Thus $\epsilon<\ell<\epsilon p$ and $\ell\nmid\epsilon$.
+Since $\kappa$ is algebraically closed, it contains $\mathbb F_Q$
+and all the other finite fields of characteristic $p$ used below.
+Write $\mathbb N=\{0,1,\ldots\}$. For $a\notin\kappa$ let $h(a)$ be
+the degree of its pole divisor, and write $a=a_0^{p^{d_a}}$ with
+$d_a\in\mathbb N$ maximal. The finiteness of $d_a$ follows from
+$p^{d_a}\mid h(a)$. The map $a_0:C\to\mathbb P^1$ is separable
+by the separating element criterion over a perfect field, and
+$h(a)=p^{d_a}h(a_0)$. Set $h(a)=0$ for constants.
+
+\begin{lemma}\label{lem:fibres}
+If $f:C\to\mathbb P^1$ is separable of degree $D>0$ and
+$Y\subset\mathbb P^1(\kappa)$ has $m$ elements (here $\kappa$ is algebraically closed, so in particular
+$\mathbb F_Q\subseteq\kappa$ for every $Q$), at least $(m-H)D$
+points of $f^{-1}(Y)$ are unramified. The total number of ramification
+points is at most $(2+2g)D$.
+\end{lemma}
+\begin{proof}
+Riemann--Hurwitz bounds the sum of $e_P-1$ by $2D+2g-2$, since
+the different exponent is at least $e_P-1$ even in wild characteristic.
+Each ramified point removes $e_P\leq2(e_P-1)$ from the count $mD$
+with multiplicities. This proves both estimates.
+\end{proof}
+
+\paragraph{Directed Frobenius.}
+In the rest of this section $u\notin\kappa$.
+First impose on $u,U$ the conditions
+\[
+ \varphi_g(u,U),\qquad
+ \Phi_u\left(\frac{g_Q(U)^\ell}{g_Q(u)^\epsilon}\right).
+\]
+These express $U=u^{p^j}$ for some $j\in\mathbb N$.
+Indeed in the forward Frobenius direction the fraction belongs to
+$k[u]$. In the reverse direction $u=U^{p^j}$ with $j>0$ it is
+$g_Q(U)^{\ell-\epsilon p^j}$. At an unramified point of $U_0$
+over $\mathbb F_Q$, which exists by Lemma~\ref{lem:fibres}, it has
+negative order $p^{d_U}(\ell-\epsilon p^j)$ prime to $\ell$,
+although $u$ is regular.
+
+Adding
+\[
+ \varphi_g(a,b),\quad \varphi_g(ua,Ub),\quad
+ \varphi_g\bigl(u(a+1),U(b+1)\bigr)
+\]
+synchronizes $b=a^{p^j}$ with this same $j$. Here are the details,
+including when $\kappa$ has elements of infinite Frobenius orbit.
+If $a$ is constant, $b$ is constant. For $a=0$ the middle condition
+forces $b=0$, and otherwise that condition, evaluated at a pole of $u$,
+forces the signed Frobenius exponent to be $j$. For nonconstant $a$,
+write $b=a^{p^i}$ for $i\in\mathbb Z$, reading negative exponents in
+the perfect closure. At a zero of $a$ where $v(u)=0$, the middle
+condition forces its exponent to be $i$, and cancellation then gives
+$U=u^{p^i}$, so $i=j$. If $v(u)\ne0$ at the chosen zero of $a$,
+the last condition forces its exponent to be $j$ since both
+$a+1,b+1$ are units there. Cancellation gives $b=a^{p^j}$.
+Conversely the displayed conditions hold for synchronized powers.
+Denote the resulting relation by $D_u(U,a,b)$ and write
+$F_u(a,b)$ for $\exists U\,D_u(U,a,b)$.
+
+\paragraph{Depth.}
+The following version of \cite[Proposition~2.9]{Feh26} avoids any
+need to define all constants. In every formula containing a fraction
+require its denominator to be nonzero. Define $\operatorname{Depth}(x,u)$
+by the disjunction $x^p=x$ or
+\[
+ \Phi_u\left(\frac{(u^q-u)^{\ell\Lambda}}{g_Q(x)}\right)
+ \quad\text{and}\quad
+ \Phi_u\left(\frac{(x^r-x)^\ell}{(u^q-u)^\epsilon}\right)
+ \quad\text{for some } q,r,\Lambda\in p^{\mathbb N},\quad q\geq Q,\ r\geq p .
+ \tag{D}\label{eq:depth}
+\]
+This is existential: quantify $U,W,X$ with
+$F_u(u^Q,U), F_u(U-u,W), F_u(x^p,X)$, and use $W^\ell$ and
+$(X-x)^\ell$ as numerators, $(U-u)^\epsilon$ as second denominator.
+The powers in this notation are independent.
+
+\begin{proposition}\label{prop:depth}
+For $d=d_u$ one has
+\[
+ x\in k[u]\ \Longrightarrow\ \operatorname{Depth}(x,u)\
+ \Longrightarrow\ x\in K^{p^d}.
+\]
+\end{proposition}
+\begin{proof}
+For $x=P(u)$ with $P\in k[T]$ nonconstant take $q\geq Q$ such that
+$\mathbb F_q$ contains the roots of $g_Q(P(T))$, and then take
+$\Lambda$ large enough to clear their multiplicities.
+For $r=q$ the second fraction is polynomial as well, since
+$T^q-T$ divides $P(T)^q-P(T)$ and $\ell\geq\epsilon$.
+Use Proposition~\ref{prop:poles}. Constants in $k$ pass by the
+first disjunct, and all elements of $\kappa$ lie in $K^{p^d}$.
+
+For the converse suppose $x\notin\kappa$ and $a=d_x<d$.
+Let $D_x=h(x_0)$ and $D_u'=h(u_0)$.
+At each unramified point of $x_0$ over $\mathbb F_Q$ the denominator
+$g_Q(x)$ has order $p^a$. The first test therefore forces $u_0$ to
+take a value in $\mathbb F_q\cup\{\infty\}$. Counting gives
+\begin{equation}\label{eq:height-first}
+ (Q-H)D_x\leq (q+1)D_u'.
+\end{equation}
+This estimate uses only the first test, regardless of the relative depths.
+At an unramified point of $u_0$ over $\mathbb F_q$ the order of
+$u^q-u$ equals $p^d$. If $x$ has a pole there or $x(P)\notin\mathbb F_r$,
+the second test fails by the negative order congruent to
+$-\epsilon p^d\bmod\ell$. If $x(P)\in\mathbb F_r$ and $x_0$
+is unramified there, the order is
+$p^a(\ell-\epsilon p^{d-a})$, again negative and prime to $\ell$.
+Consequently every such point ramifies for $x_0$. Thus
+\[
+ (q-H)D_u'\leq(2+2g)D_x,\qquad
+ (q-H)(Q-H)\leq(2+2g)(q+1).
+\]
+The latter inequality is impossible since $q\geq Q\geq 10H+25$
+gives $q-H>(q+1)/2$ and $Q-H>2(2+2g)$.
+\end{proof}
+
+\paragraph{Height.}
+For a numerical bound $M\in\mathbb N$, let
+$\operatorname{Bound}_M(x,u)$ require $\operatorname{Depth}(x,u)$
+and, writing $B=x^p+u$, the condition
+\[
+ \Phi_u\left(\frac{(u^q-u)^{\ell\Lambda}}{g_Q(B)}\right)
+ \quad\text{for some } q,\Lambda\in p^{\mathbb N},\qquad Q\leq q\leq M.
+\]
+\begin{proposition}\label{prop:height}
+If $x\in k[u]$ then $\operatorname{Bound}_M(x,u)$ holds for every
+sufficiently large $M$. Conversely $\operatorname{Bound}_M(x,u)$
+implies $x\in K^{p^d}$ and $h(x)\leq M h(u)$.
+\end{proposition}
+\begin{proof}
+For $x=P(u)$ use the first test of \eqref{eq:depth} with the
+nonconstant polynomial $P(T)^p+T$ and keep the same $q,\Lambda$
+as $M$ increases. Conversely write $x=y^{p^d}$ by
+Proposition~\ref{prop:depth}. Then $B=(y^p+u_0)^{p^d}$ has
+depth exactly $d$ since $u_0\notin K^p$. Apply
+\eqref{eq:height-first} to $B$ in place of $x$. This gives
+\[
+ p h(x)=h(B-u)\leq h(B)+h(u)
+ \leq\left(1+\frac{q+1}{Q-H}\right)h(u)\leq M h(u),
+\]
+where $M\geq q\geq Q$.
+\end{proof}
+
+\paragraph{A variable bound.}
+Put $\gamma=g_Q(u)$. For any unramified point $\xi$ of $u_0$
+above $\mathbb F_Q$, put $\eta_\xi(z)=v_\xi(z)/p^d$ for $z\ne0$.
+In particular $\eta_\xi(\gamma)=1$. Define
+\[
+ N_u(z)\ \Longleftrightarrow\
+ z\ne0\ \land\ \operatorname{Depth}(z,u)\ \land\ \Phi_u(\gamma z^\ell).
+\]
+Then $\eta_\xi(N_u)=\mathbb N$. Indeed the depth test makes each
+value integral, and a negative value $j$ would give the forbidden
+order $p^d(1+\ell j)$ at $\xi$. Every $\gamma^n$, $n\in\mathbb N$,
+belongs to $N_u$ and represents $n$ at all these points.
+
+Define $\operatorname{Bound}(x,u,c)$ by $N_u(c)$,
+$\operatorname{Depth}(x,u)$ and existence of $U,W,z$ with
+\[
+ F_u(u^Q,U),\quad F_u(U-u,W),\quad N_u(z),\quad
+ c=g_Q(U)z,\quad
+ \Phi_u\left(\frac{W^\ell}{g_Q(x^p+u)}\right).
+\]
+This implies $\operatorname{Bound}_{\eta_\xi(c)}(x,u)$ at every
+such $\xi$, because $U=u^q$ gives $g_Q(U)=\gamma^q$ and
+$\eta_\xi(c)=q+\eta_\xi(z)\geq q$. Conversely
+$\operatorname{Bound}_M(x,u)$ implies
+$\operatorname{Bound}(x,u,\gamma^M)$ by taking
+$U=u^q$, $W=(U-u)^\Lambda$ and $z=\gamma^{M-q}$.
+
+\section{Existential evaluation on a curve}\label{sec:coding}
+We continue with $u\notin\kappa$ and the notation of
+Section~\ref{sec:depth}. The coding argument is due to Fehm
+\cite[Propositions~2.17--2.28]{Feh26}. We give the details with
+the modified counting margins. The object of the construction is
+\emph{prime-field} polynomial evaluation, even when $\kappa$ is large.
+
+\subsection{Reading integer conditions at a point}
+Call a point $\xi$ admissible if $u_0$ is unramified there and
+$u_0(\xi)\in\mathbb F_Q$. For $z\in N_u$ and a fixed admissible $\xi$
+write $\bar z=\eta_\xi(z)$. The element $[m]_u=\gamma^m$ represents
+$m$ at every admissible point. We use this notation for witnesses,
+without assuming that exponentiation is definable.
+
+\begin{lemma}\label{lem:read}
+For each computably enumerable relation $R\subseteq\mathbb N^a$
+there is an existential ring formula $R_u^*(z_1,\ldots,z_a)$
+with these properties.
+\begin{enumerate}
+\item If it holds, all $z_i$ lie in $N_u$ and
+$R(\bar z_1,\ldots,\bar z_a)$ holds at every admissible point.
+\item If $R(m_1,\ldots,m_a)$ holds, the formula holds with
+$z_i=[m_i]_u$ for all $i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the arithmetic language with $0,1,+$ and the symmetric relation
+$m\mid_p n$ meaning $n=p^j m$ or $m=p^j n$ for some $j\in\mathbb N$.
+Multiplication has a positive existential definition in this language
+by \cite[Theorems~1.4 and 4.3(1)]{PPV14}, as used in
+\cite[Proposition~2.17]{Feh26}.
+The Davis--Putnam--Robinson--Matiyasevich theorem therefore gives a
+positive existential definition of $R$. Restrict all free and quantified
+variables to $N_u$, replace $0,1,+$ by $1,\gamma,\cdot$, preserve
+equality, and replace the symmetric relation on two terms $a,b$ by
+$F_u(a,b)\lor F_u(b,a)$. At every admissible point, $\eta_\xi$ sends
+the resulting terms to their arithmetic values and preserves the truth
+of each atomic test in the forward direction. Conversely, using
+$[m]_u$ for each arithmetic value, including every quantified witness,
+realizes all true atomic tests. Positivity gives both assertions.
+\end{proof}
+
+We use the lemma also for systems of computable conditions. Each
+arithmetic variable in such a system has one field representative
+throughout. If $z\in N_u$, the assertion that $Y$ is the $\bar z$-th
+Frobenius iterate of $X$ can be imposed as follows. Quantify $Z$,
+use Lemma~\ref{lem:read} on the relation $\bar Z=p^{\bar z}$,
+and impose
+\[
+                         D_\gamma(Z,X,Y).
+\]
+Here $\gamma$ is nonconstant and $\eta_\xi(\gamma)=1$, so
+$Z=\gamma^{p^j}$ forces $j=\bar z$.
+Denote by $P_u(X,Y,z)$ the formula using the
+translated arithmetic relation and $D_\gamma(Z,X,Y)$ with existential
+$Z$. It implies $Y=X^{p^{\bar z}}$ at every admissible reading of $z$,
+and accepts $Y=X^{p^m}$ with $z=[m]_u$.
+
+\subsection{Ordinary powers of two fixed bases}
+For $b=\gamma$ or $b=1+\gamma$ we construct an existential test
+$\operatorname{Pow}_u(b,y,z)$ implying $y=b^{\bar z}$ for every
+admissible reading, and accepting $(y,z)=(b^n,[n]_u)$ for all $n$.
+The following description specifies the formula. Impose via
+Lemma~\ref{lem:read} on $(z,c,i,j)$ the integer conditions
+\[
+ n=\bar z,\quad A=\bar c,\quad m=\bar i,\quad
+ \bar j=mn,\quad B=p^m,\qquad (B-1-H)Q>A+nQ .
+\]
+Require $\operatorname{Bound}(y,u,c)$. Choose four further field
+elements $a,a',b_1,b_2$ satisfying
+\[
+ P_u(a,a',i),\qquad P_u(b,b_1,j),\qquad P_u(b,b_2,i),
+ \qquad ba'=ab_1 .
+\]
+Finally impose
+\begin{equation}\label{eq:powtests}
+ \Phi_u\left(\frac{(y-a)^\ell}{b_2-b}\right),
+ \qquad
+ \Phi_u\left(\frac{y-1}{b-1}\right).
+\end{equation}
+
+For completeness take $y=b^n$, choose $A$ sufficiently large by
+Proposition~\ref{prop:height}, and take $m$ sufficiently large for
+the displayed strict inequality. Use the common representatives
+$[\,\cdot\,]_u$. Set $J=(B^n-1)/(B-1)$, $a=b^J$, $a'=a^B$,
+$b_1=b^{B^n}$, $b_2=b^B$. Then $1+BJ=J+B^n$.
+The polynomial $T^B-T$ divides $T^n-T^J$ in $k[T]$, since
+$J\equiv n\bmod (B-1)$ and $J=0$ exactly when $n=0$.
+Both fractions in \eqref{eq:powtests} belong to $k[u]$.
+
+For soundness fix any admissible reading. We have
+$b a^B=a b^{B^n}$, hence $a=\zeta b^J$ for some
+$\zeta\in\mathbb F_B$, allowing $\zeta=0$.
+Compute in $K_d=K^{p^d}$ with $d=d_u$. This field has constants
+$\kappa$ and the same genus, since Frobenius identifies it with $K$
+up to an automorphism of the constants. Heights of its elements
+are divided by $p^d$ and orders are divided by $p^d$ when passing
+from $K$ to $K_d$. Hence the local exclusion from
+Proposition~\ref{prop:poles} still applies to a tested fraction
+lying in $K_d$, since $\ell\ne p$.
+There $u$ is separable of degree $D=h(u_0)$, and $b$ is separable
+of degree $QD$. Moreover $y\in K_d$ has height at most $AD$.
+By Lemma~\ref{lem:fibres} at least $(B-1-H)QD$ points are unramified
+for $b$ and lie over $\mathbb F_B^\times$. At each such point $u$
+is regular and $b^B-b$ has order one. The first test in
+\eqref{eq:powtests} forces $y-a$ to vanish there, since otherwise
+the order of the fraction would be negative and $-1\bmod\ell$.
+Thus $y-\zeta b^n$ vanishes at all these points. Its pole degree
+is at most $(A+nQ)D$, proving $y=\zeta b^n$.
+There is an unramified point of $u$ over a root of
+$g_Q(T)+\iota-1$, where $b=g_Q(u)+\iota$, as this polynomial has
+$Q$ distinct roots. At this point $b-1$ has order one. If
+$\zeta\ne1$, the numerator $y-1=(\zeta-1)+\zeta(b^n-1)$ is a
+unit even when $n=0$. The second test excludes the resulting
+order $-1$, so $\zeta=1$.
+
+\subsection{Polynomial evaluation}
+Code $f(T)=\sum a_iT^i\in k[T]$ by $\sum a_i p^i$, using the
+integer digits $0\leq a_i<p$. Write $\deg_*0=0$ and
+$\deg_* f=\deg f$ for nonzero $f$.
+Put $\rho=2$ for odd $p$ and $\rho=3$ for $p=2$, and let
+$\lambda=\rho^{v_\rho(p^2-1)}$.
+
+We recall the arithmetic observation of \cite[Lemma~2.26]{Feh26}.
+For each $\beta\geq 1$ congruent to $1\bmod\lambda$, the polynomial
+\[
+                 f_*(T)=\prod_i(1+T^{\beta+\lambda i})^{a_i}
+\]
+is congruent to $1+T^\beta f(T^\lambda)$ modulo $T^{2\beta}$.
+For every sufficiently large $M=\rho^j$ there is an $N\geq0$ with
+$f_*(T)\equiv(1+T)^N\bmod (T^M-1)$. Indeed the powers of $p^2$
+fill the units congruent to $1\bmod\lambda$ modulo $M$:
+$v_\rho((p^2)^{\rho^a}-1)=v_\rho(p^2-1)+a$ by induction using
+the binomial theorem, with $p^2\equiv1\bmod8$ when $\rho=2$.
+Choose exponents $e_i$ with $p^{e_i}\equiv\beta+\lambda i\bmod M$
+and take $N=\sum a_i p^{e_i}$.
+
+First define a formula $\Pi_u(c,x)$ for evaluation at $\gamma^\lambda$.
+Use Lemma~\ref{lem:read} for the computable conditions
+\begin{align*}
+ p\nmid M,\quad M,\beta&\geq1,\\
+ f_*&\equiv 1+T^\beta f(T^\lambda)\pmod{T^{2\beta}},\\
+ f_*&\equiv (1+T)^N\pmod{T^M-1},\\
+ \beta(Q-H)&>A_x+Q\lambda\deg_*f,\\
+ Q(M-H)&>A_W+Q\deg_*f_* .
+\end{align*}
+Here $c$ represents the code of $f$. Quantify representatives of the
+code of $f_*$ and of $\beta,M,N,A_x,A_W$. Write $z_r$ for the
+variable representing the entry named $r$ in this list.
+Quantify $W,U,V,Y$ and require
+\begin{gather*}
+ \operatorname{Bound}(x,u,z_{A_x}),\quad
+ \operatorname{Bound}(W,u,z_{A_W}),\\
+ \operatorname{Pow}_u(1+\gamma,U,z_N),\quad
+ \operatorname{Pow}_u(\gamma,V,z_M),\quad
+ \operatorname{Pow}_u(\gamma,Y,z_\beta),\\
+ \Phi_u\left(\frac{(W-U)^\ell}{V-1}\right),\qquad
+ \Phi_u\left(\gamma\left(\frac{W-1-Yx}{Y^2}\right)^\ell\right).
+\end{gather*}
+
+If $x=f(\gamma^\lambda)$, first choose a sufficiently large $A_x$,
+then $\beta\equiv1\bmod\lambda$ sufficiently large. Form $f_*$ as
+above and put $W=f_*(\gamma)$. Choose a sufficiently large $A_W$
+and only then choose $M$ and $N$ by the observation above.
+Use the representatives $[\,\cdot\,]_u$. The polynomial congruences
+put the arguments of both pole predicates in $k[u]$, giving witnesses.
+
+Conversely read at any admissible $\xi$ and work again in $K_d$.
+Since $p\nmid M$ (imposed among the arithmetic conditions) and $\kappa$ is algebraically closed, the
+$M$-th roots of unity are $M$ distinct elements of $\kappa$. So by Lemma~\ref{lem:fibres}, applied to $\gamma$ of
+degree $QD$ in $K_d$, there are at least $(M-H)QD$ unramified points of $\gamma$ over the
+$M$-th roots of unity. At each one, $V-1$ has order one. As in
+\eqref{eq:powtests}, the first pole test forces
+$W=U=f_*(\gamma)$ at each point. The last height inequality makes
+this an identity $W=f_*(\gamma)$ in the field, by counting zeros of
+$W-f_*(\gamma)$. At each simple zero of $\gamma$ the second pole
+test gives order at least zero for $(W-1-Yx)/Y^2$, since a negative
+order $j$ would give the forbidden order $1+\ell j$.
+Replacing $x$ by $f(\gamma^\lambda)$ also gives order at least zero,
+by the first polynomial congruence. Subtraction gives order at least
+$\beta$ for $x-f(\gamma^\lambda)$ at each such point. There are at
+least $(Q-H)D$ of them, so the other height inequality gives
+$x=f(\gamma^\lambda)$ identically.
+
+\begin{proposition}\label{prop:eval}
+For fixed $p,g$ a parameter-free existential ring formula
+$\operatorname{Eval}_u(c,x)$ has the following properties for every
+nonconstant $u$ in the curve fields considered above.
+If it holds then $x=f(u)$ with $f$ coded by $\bar c$ at every
+admissible point. For each $f\in k[T]$ of code $n$, it holds for
+$c=[n]_u$ and $x=f(u)$ with witnesses already in $k(u)$.
+In particular $\exists c\,
+\operatorname{Eval}_u(c,x)$ defines $k[u]$.
+\end{proposition}
+\begin{proof}
+The monic polynomial $g_Q(T)^\lambda$ has fixed degree $D_0=Q\lambda$.
+Successive leading-term subtraction computes the expansion
+\[
+ f(T)=\sum_{j=0}^{D_0-1}T^j f_j(g_Q(T)^\lambda).
+\]
+Use Lemma~\ref{lem:read} to impose that the code represented by $c$
+and the codes represented by existentially quantified $c_j$ are related
+by this algorithm. Require $\Pi_u(c_j,x_j)$ for new variables $x_j$
+and impose $x=\sum_{j<D_0}u^jx_j$. The preceding two implications
+for $\Pi_u$ give the claims, using a single admissible point throughout
+a reading, or the common representatives throughout the construction
+of witnesses.
+
+To check the witness assertion, all representatives used for true
+arithmetic relations are powers of $\gamma$. The auxiliary elements
+in the power and congruence tests are rational functions of $u$ over
+$k$, as are the powers in the depth and height tests. Every directed
+Frobenius test on this side uses actual Frobenius powers, so Daans's
+positive implication applies in $k(u)$ itself. Every pole test on
+this side has a nonconstant parameter $t$ in $k(u)$ and an argument
+in $k[t]$ (this includes the tests inside directed Frobenius).
+Proposition~\ref{prop:poles} supplies its witnesses in $k(t)$.
+Thus the entire existential formula holds already in $k(u)$.
+\end{proof}
+
+\paragraph{Conclusion for curves.}
+Take
+\[
+     \phi_{p,g}(x,u)\ \Longleftrightarrow\
+                    \exists c\,\operatorname{Eval}_u(c,x).
+\]
+Let $L$ be the function field of a smooth projective geometrically
+integral curve of genus at most $g$ over a field $k_0$ of
+characteristic $p$, and let $u$ be transcendental over $k_0$.
+In a common overfield we have embeddings
+\[
+             \mathbb F_p(u)\ \subseteq\ L\
+             \subseteq\ L\overline{k_0}.
+\]
+The field on the right is the function field of the base-changed
+curve of the same genus, and $u$ is still nonconstant there.
+An existential ring formula passes up each inclusion.
+Apply Proposition~\ref{prop:eval} on the right for soundness and
+use its witness assertion on the left for completeness. This proves
+that $\phi_{p,g}(x,u)$ defines $x\in\mathbb F_p[u]$ in $L$.
+In particular this applies to every global function field with its
+exact constant field. Neither the formula nor its coefficients use
+a chosen point, function, or basis on the curve.
+
+\section{Finitely generated fields and undecidability}
+\subsection{Finitely generated fields of positive characteristic}\label{sec:trdeg}
+
+Throughout, $\phi_{p,g}(x,u)$ denotes the parameter-free existential formula of the curve case
+(Theorem~\ref{thm:curve}). We use only its statement for \emph{global function fields}: for every
+function field $F$ of a smooth projective geometrically integral curve of genus at most $g$ over a
+finite field of characteristic $p$, and all $x,u\in F$ with $u$ nonconstant,
+\begin{equation}\label{eq:curve-input}
+  F\models\phi_{p,g}(x,u)\iff x\in\mathbb F_p[u],
+\end{equation}
+and the forward witnesses for $x\in\mathbb F_p[u]$ can be chosen in $\mathbb F_p(u)$.
+
+\begin{theorem}\label{thm:trdeg}
+Let $L$ be a finitely generated field of characteristic $p$ with $\operatorname{trdeg}(L/\mathbb F_p)=r\ge1$.
+There is $g=g(L)\ge0$ such that for all $x,u\in L$ with $u$ transcendental over $\mathbb F_p$,
+\[
+  L\models\phi_{p,g}(x,u)\iff x\in\mathbb F_p[u].
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Setup.} Let $\kappa$ be the algebraic closure of $\mathbb F_p$ in $L$. It is a finite field, and
+$\kappa$ is algebraically closed in $L$. Since $\kappa$ is perfect, $L/\kappa$ is regular. Choose a normal,
+geometrically integral, projective variety $X\subseteq\mathbb P^N_\kappa$ of dimension $r$ with
+$\kappa(X)=L$, embedded by a very ample linear system, and let $\delta=\deg X$. For $r=1$, $X$ is a smooth
+curve and the theorem is \eqref{eq:curve-input} with $g$ its genus. Assume $r\ge2$.
+
+\emph{Good curves.} Let $\mathcal P$ be the variety of $(r-1)$-tuples of nonzero linear forms on $\mathbb P^N$, an open subset
+of the affine space $\mathbb A^{(N+1)(r-1)}$ over $\kappa$; each tuple $h$ cuts out hyperplanes $H_1,\dots,H_{r-1}$.
+\begin{itemize}
+\item By Bertini's theorems for an embedding, there is a dense open $U_0\subseteq\mathcal P$ with the
+following property. Smoothness of general linear sections of the smooth quasi-projective variety
+$X^{\mathrm{sm}}$ holds in every characteristic for immersions \cite[Thm.~6.10]{Jouanolou}; compare
+\cite[II.8.18]{Hartshorne} in the projective case. Geometric irreducibility holds for sections of
+dimension $\ge1$ \cite[Thm.~6.3]{Jouanolou}. The property: for $h\in U_0$, the curve $C_h=X\cap H_1\cap\dots\cap H_{r-1}$ is smooth, projective,
+geometrically integral, contained in the smooth locus of $X$, and of degree $\delta$. (The singular locus
+of the normal variety $X$ has codimension $\ge2$, so a general codimension-$(r-1)$ linear section misses it.)
+\item The curves $C_h$, $h\in U_0$, form a smooth projective family over the irreducible base $U_0$, so
+they have a common genus $g_X$.
+\end{itemize}
+Set $g:=g_X$.
+
+\emph{Restriction.} We work in $\mathcal P\subseteq\mathbb A^{(N+1)(r-1)}$ throughout.
+For $h\in U_0(\kappa')$, with $\kappa'/\kappa$ finite, write $X'=X_{\kappa'}$ (normal, since $X$ is geometrically
+normal over the perfect field $\kappa$) and $L'=\kappa'(X')=L\kappa'$. Let $\eta_h$ be the generic point of
+$C_h\subseteq X'$. The local ring $\mathcal O_{X',\eta_h}$ is a regular local ring of dimension $r-1$, because
+$C_h$ meets the smooth locus. Its residue field is $\kappa'(C_h)$. Restriction to $C_h$ is the residue map
+$\mathcal O_{X',\eta_h}\to\kappa'(C_h)$, a ring homomorphism. It is defined only on this local ring, not on all of $L$.
+
+On the normal variety $X'$, a rational function is regular at every point outside the support of its polar
+divisor, since $\mathcal O_{X',x}=\bigcap_{\operatorname{ht}\mathfrak p=1}\mathcal O_{X',\mathfrak p}$. Applying this
+to $f^{-1}$, a nonzero $f$ is a unit at every point outside the supports of both its polar and zero divisors.
+
+For a finite set $S\subseteq L$, there is a dense open $U_S\subseteq U_0$ such that for all $h\in U_S(\kappa')$:
+\begin{enumerate}
+\item every $f\in S$ lies in $\mathcal O_{X',\eta_h}$;
+\item every nonzero $f\in S$ is a unit there, so $f|_{C_h}\ne0$.
+\end{enumerate}
+Indeed, both hold as soon as $C_h$ is not contained in the support of the polar or zero divisor of any $f\in S$.
+These supports are finitely many fixed proper closed subsets of $X$, and a general $C_h$ lies in none of them,
+since the $C_h$ move in a family covering $X$.
+Consequently, for every polynomial $F$ over $\mathbb Z$ and every tuple $\mathbf a$ from $S$:
+$F(\mathbf a)=0$ implies $F(\mathbf a|_{C_h})=0$; and if also $F(\mathbf a)\in S$, then $F(\mathbf a)\ne0$ implies
+$F(\mathbf a|_{C_h})\ne0$.
+
+\emph{Pole survival.} Let $u\in L$ be transcendental over $\mathbb F_p$, hence nonconstant on $X$. Choose
+one prime divisor $E\subseteq X$ in the support of the polar divisor of $u$, with $v_E(u)=-m<0$. Let
+$Z\subseteq E$ be the union of $E\cap\operatorname{Sing}X$ and of the intersections of $E$ with the other prime
+components of $\operatorname{div}(u)$. Then $Z$ is a proper closed subset of $E$, so $\dim Z\le r-2$.
+
+A general $C_h$ is a complete intersection of $r-1$ hyperplanes. So it misses $Z$ (codimension $\ge2$ in $X$),
+and it meets $E$, because $E\cdot H^{r-1}=\deg E>0$. At a point $P\in C_h\cap E$, the variety $X'$ is smooth, $E$
+is the only component of $\operatorname{div}(u)$ through $P$, and $u=\varepsilon\,\pi_E^{-m}$ with $\varepsilon$ a
+unit at $P$ and $\pi_E$ a local equation of $E$. Since $C_h$ is not contained in $E$ and is smooth at $P$, the
+restriction $\pi_E|_{C_h}$ vanishes at $P$ and $\varepsilon|_{C_h}$ is a unit at $P$. Hence $u|_{C_h}$ has a pole at $P$,
+and $u|_{C_h}$ is nonconstant.
+
+\emph{A uniform degree bound.} Write $x=F/H$ with $F,H\in\Gamma(\mathbb P^N,\mathcal O(e))$ homogeneous forms
+of a common degree $e$, and $H$ not vanishing identically on $X$. Note that $H$ is a section of
+$\mathcal O_X(e)$, not an element of $L$. For general $h$, $C_h$ is not contained in the zero locus $V(H)\cap X$.
+Then $H|_{C_h}$ is a nonzero section of $\mathcal O_{C_h}(e)$, whose divisor is effective of degree $e\delta$. The
+polar divisor of $x|_{C_h}=F|_{C_h}/H|_{C_h}$ is bounded by $\operatorname{div}(H|_{C_h})$. Hence
+\begin{equation}\label{eq:deg-bound}
+  \deg\bigl(x|_{C_h}\bigr)\le e\delta,
+\end{equation}
+where $\deg$ of a function is the degree of its polar divisor, and $0$ for constants.
+
+\emph{Completeness.} If $x=P(u)$ with $P\in\mathbb F_p[T]$, the curve case provides witnesses for
+$\phi_{p,g}(x,u)$ in $\mathbb F_p(u)\subseteq L$, so $L\models\phi_{p,g}(x,u)$.
+
+\emph{Soundness (finite-list reflection).} Suppose $L\models\phi_{p,g}(x,u)$. Write $\phi_{p,g}$ in
+prenex form $\exists\mathbf w\,\bigvee_j\theta_j(x,u,\mathbf w)$, each $\theta_j$ a conjunction of
+polynomial equations and inequations over $\mathbb Z$. Fix witnesses $\mathbf w\in L$ and an index $j$
+with $L\models\theta_j(x,u,\mathbf w)$.
+
+Suppose, for contradiction, that $x\notin\mathbb F_p[u]$. Put $M:=e\delta$ and consider the finite set
+\[
+  \mathcal Q:=\{P\in\mathbb F_p[T]:\deg P\le M\}.
+\]
+Then $x-P(u)\ne0$ in $L$ for every $P\in\mathcal Q$. Let $S\subseteq L$ be the finite set consisting of:
+$x,u,\mathbf w$; the values of all polynomials occurring in $\theta_j$; and the elements $x-P(u)$ for
+$P\in\mathcal Q$. Let $U\subseteq U_0$ be the dense open set on which: the conditions defining $U_S$ hold;
+$C_h$ misses $Z$; and $C_h\not\subseteq V(H)$. Its complement is a proper closed subset of the
+parameter space, which is open in an affine space. So $U$ has a point $h$ over some finite extension
+$\kappa'$ of $\kappa$, by counting points of the complement.
+
+For this $h$:
+\begin{itemize}
+\item $F_h:=\kappa'(C_h)$ is the function field of a smooth projective geometrically integral curve of
+genus $g$ over the finite field $\kappa'$.
+\item $F_h\models\theta_j(x|_{C_h},u|_{C_h},\mathbf w|_{C_h})$, so $F_h\models\phi_{p,g}(x|_{C_h},u|_{C_h})$.
+\item $u|_{C_h}$ is nonconstant, by pole survival.
+\end{itemize}
+By \eqref{eq:curve-input}, $x|_{C_h}=P_h(u|_{C_h})$ for some $P_h\in\mathbb F_p[T]$. If $P_h$ is nonconstant,
+comparing polar degrees with \eqref{eq:deg-bound} gives
+\[
+ \deg P_h\cdot\deg(u|_{C_h})=\deg(x|_{C_h})\le M .
+\]
+So $\deg P_h\le M$, and trivially so if $P_h$ is constant. Hence $P_h\in\mathcal Q$. But $x-P_h(u)\in S$ is
+nonzero, so its restriction $x|_{C_h}-P_h(u|_{C_h})$ is nonzero, a contradiction. Hence $x\in\mathbb F_p[u]$.
+\end{proof}
+
+\begin{remark}\label{rem:no-field-hom}
+No specialization homomorphism is defined on all of $L$. Only the finitely many elements in $S$ are
+restricted, which is why the finite list $\mathcal Q$ is needed. The integer $g=g_X$ depends on $L$ through
+the chosen projective model, but not on $x$ or $u$. Hence a single formula $\phi_{p,g(L)}$ serves all
+$u\in L$, as required for Corollary~\ref{cor:B}.
+\end{remark}
+
+\begin{remark}[An alternative argument by base change]\label{rem:upward}
+If the curve case holds for function fields of curves over \emph{arbitrary algebraically closed} fields of
+characteristic $p$ (this is the form of Proposition~\ref{prop:eval}), there is a shorter proof, which also
+works for arbitrary constant fields $k_0$.
+
+Let $t_1,\dots,t_r$ be a transcendence basis of $L/k_0$, fix an algebraic closure $\Omega$ of $L$, and let
+$C_i\subseteq\Omega$ be the algebraic closure of $k_0(t_j:j\ne i)$. Then $LC_i$ is a finitely generated
+extension of transcendence degree one of the algebraically closed field $C_i$. So it is the function field
+of a curve over $C_i$, of genus $g_i$, say. Put $g=\max_i g_i$.
+
+Let $u\in L$ be transcendental over $k_0$. By the exchange lemma, $\{u\}\cup\{t_j:j\ne i\}$ is a
+transcendence basis of $L/k_0$ for some $i$, so $u\notin C_i$. If $L\models\phi_{p,g}(x,u)$, then
+$LC_i\models\phi_{p,g}(x,u)$, because existential formulas pass to overfields. Hence
+$x\in\mathbb F_p[u]$. Completeness is again witnessed inside $\mathbb F_p(u)$.
+
+This route needs the curve case over transcendental algebraically closed constant fields, where Fehm's
+compactness argument \cite[Cor.~1.5]{Feh26} is not available; it has to come from the proof itself. The
+Bertini argument above needs only global function fields.
+\end{remark}
+
+\paragraph{Undecidability in positive characteristic.}
+Let $L$ be an infinite finitely generated field of characteristic $p>0$.
+Its algebraic constant field is a finite field $\mathbb F_q$.
+Indeed, for a transcendence basis $\mathbf t$ the degree
+$[L:\mathbb F_p(\mathbf t)]$ bounds the degrees of all finite
+constant subextensions, since adjoining indeterminates preserves
+those degrees. Also $L$ has positive transcendence degree.
+By Theorem~A and its extension in Theorem~A$'$, choose $g$ so that $\phi_{p,g}$ works in $L$ for every
+$u$ transcendental over $\mathbb F_p$.
+
+We give the reduction explicitly, as in the proof of
+\cite[Corollary~1.2]{Feh26}. The existential theory of
+$\mathbb F_p[T]$ with $T$ named is undecidable. For example,
+Demeyer's polynomial-ring DPRM theorem \cite[Section~5, pp.~661--662]{Dem07}
+applied to the powers $T^n$
+indexed by a computably enumerable undecidable set gives this
+assertion, since all coefficients are terms in $T$.
+Given an existential sentence with quantifier-free part
+$\theta(Z_1,\ldots,Z_m,T)$ in that language, form the pure ring
+sentence
+\[
+ \exists u,z_1,\ldots,z_m\
+ \left(u^q\ne u\ \land\
+       \bigwedge_{i=1}^m\phi_{p,g}(z_i,u)\
+       \land\ \theta(z_1,\ldots,z_m,u)\right).
+\]
+The first condition says exactly that $u$ is transcendental over the
+prime field. For any such $u$, substitution $T\mapsto u$ is an
+isomorphism of $\mathbb F_p[T]$ with the indicated subring.
+Thus the two sentences have the same truth value. This is a computable
+reduction for each fixed $L$, with $q$ and the formula fixed once
+and for all. It uses no parameter from $L$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+Let $K$ be an infinite finitely generated field. If $\operatorname{char}K=0$, then $\Z$ is existentially $\Lring$-definable in $K$
+without parameters by Jaswal and Ryan \cite[Corollary~1.4]{JR26b} (for number fields also \cite{BB26b,JR26a}). Relativizing an
+existential sentence over $\Z$ to this definition gives a computable reduction of $\Th_\exists(\Z)$, which is undecidable by the DPRM
+theorem, to $\Th_\exists(K)$. If $\operatorname{char}K=p>0$, then $K$ is not algebraic over $\F_p$, since a finitely generated algebraic
+extension of $\F_p$ is finite; so $K$ has positive transcendence degree, and Theorem~A$'$ applies. The reduction in the preceding
+paragraph then reduces the undecidable existential theory of $\F_p[T]$ with $T$ named \cite{Den79} to $\Th_\exists(K)$.
+\end{proof}
+\subsection{The DPRM property for global function fields}\label{sec:dprm}
+
+Let $K$ be a global function field: a finitely generated field of transcendence degree one over $\mathbb F_p$.
+Let $\mathbb F_q$ be its full constant field (the algebraic closure of $\mathbb F_p$ in $K$), and let $g$ be
+the genus of $K$. By Theorem~\ref{thm:curve}, $\phi_{p,g}(x,u)$ defines $\mathbb F_p[u]$ in $K$ for every
+$u\in K\setminus\mathbb F_q$. Note that $u\notin\mathbb F_q$ is equivalent to $u^q\ne u$, and also to $u$
+being transcendental over $\mathbb F_p$.
+
+\paragraph{Coordinates.} Choose $t\in K$ such that $K/\mathbb F_p(t)$ is finite and separable (a
+separating transcendental element; it exists because $\mathbb F_p$ is perfect). Choose a primitive element
+$a$ of $K/\mathbb F_p(t)$. Let $m(T,Y)\in\mathbb F_p[T][Y]$ be a primitive polynomial, irreducible over
+$\mathbb F_p(T)$, of degree $d=[K:\mathbb F_p(t)]$ in $Y$, with $m(t,a)=0$. Then $K=\mathbb F_p(t,a)$; in
+particular $\mathbb F_q\subseteq\mathbb F_p(t,a)$. The map
+\[
+  \Gamma:\ \{(c_0,\dots,c_{d-1},s)\in\mathbb F_p[T]^{d+1}:s\ne0\}\to K,\qquad
+  (c,s)\mapsto \frac{\sum_{i<d}c_i(t)\,a^i}{s(t)}
+\]
+is surjective. We fix the computable presentation of $K$ as $\mathbb F_p(T)[Y]/(m)$, in which $\Gamma$ is
+computable. \emph{Computably enumerable (c.e.)} refers to this presentation.
+
+Every computable presentation $K'$ of $K$ is computably isomorphic to this one. An isomorphism
+$K\to K'$ is determined by the images of $t,a$. Its inverse is determined by the images of a finite
+generating set of $K'$. Both are computed by evaluating fixed rational functions. So the notion of a c.e.
+subset of $K^m$ does not depend on the presentation (compare \cite[Cor.~1.3]{Feh26} and
+\cite[Cor.~3.34]{Pas22} for $\mathbb F_q(t)$).
+
+We use Demeyer's theorem \cite{Dem07}: every c.e. subset of $\mathbb F_p[T]^k$ is Diophantine over
+$\mathbb F_p[T]$, by a polynomial system with coefficients in $\mathbb Z[T]$.
+
+\begin{theorem}\label{thm:C}
+Let $K$ be a global function field, $m\ge1$, and $X\subseteq K^m$.
+\begin{enumerate}
+\item $X$ is existentially definable in $K$ with parameters if and only if $X$ is c.e.
+\item $X$ is existentially definable in $K$ in the pure language of rings if and only if $X$ is c.e. and
+$\sigma(X)\subseteq X$ for every field endomorphism $\sigma$ of $K$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Definable sets are c.e., and stable in the pure case.} An existentially definable set is the
+projection of a set defined by finitely many polynomial equations and inequations in the computable field
+$K$, so it is c.e. If the defining formula $\exists\mathbf w\,\theta(\mathbf z,\mathbf w)$ has no
+parameters and $\sigma:K\to K$ is a field endomorphism, then $\sigma$ is an injective ring homomorphism. So
+it preserves the equations and inequations of $\theta$, and $\sigma(\mathbf w)$ witnesses
+$\theta(\sigma\mathbf z,\sigma\mathbf w)$. Hence $\sigma(X)\subseteq X$.
+
+\emph{(1), c.e. implies definable with parameters $t,a$.} Let $X\subseteq K^m$ be c.e. Its pullback
+\[
+ \widetilde X=\bigl\{(c^{(j)},s^{(j)})_{j\le m}\in\mathbb F_p[T]^{m(d+1)}:\ s^{(j)}\ne0\ \text{for all }j,\
+ (\Gamma(c^{(j)},s^{(j)}))_{j}\in X\bigr\}
+\]
+is c.e., since $\Gamma$ is computable and $X$ is c.e. By Demeyer's theorem there is a polynomial system
+$E(\mathbf c,\mathbf s,\mathbf y,T)$ over $\mathbb Z[T]$ such that $(\mathbf c,\mathbf s)\in\widetilde X$ if
+and only if $\exists\mathbf y\in\mathbb F_p[T]^k\,E(\mathbf c,\mathbf s,\mathbf y,T)=0$.
+
+Write $\mathbf v\in\mathbb F_p[u]$ for $\bigwedge_i\phi_{p,g}(v_i,u)$. Let $\Psi(\mathbf z,u,b)$ be the
+existential formula
+\[
+ \exists\mathbf c,\mathbf s,\mathbf y\ \Bigl(\mathbf c,\mathbf s,\mathbf y\in\mathbb F_p[u]\ \land\
+ E(\mathbf c,\mathbf s,\mathbf y,u)=0\ \land\ \bigwedge_{j\le m}\bigl(s^{(j)}\ne0\ \land\
+ z_j\,s^{(j)}=\textstyle\sum_{i<d}c^{(j)}_i\,b^{\,i}\bigr)\Bigr).
+\]
+Since $\phi_{p,g}(\cdot,t)$ defines $\mathbb F_p[t]$ and $T\mapsto t$ is an isomorphism
+$\mathbb F_p[T]\cong\mathbb F_p[t]$, we get $K\models\Psi(\mathbf z,t,a)\iff\mathbf z\in X$. Thus $X$ is
+existentially definable with parameters $t,a$.
+
+\emph{(2), c.e. and stable implies parameter-free definable.} Let $X$ be c.e. with $\sigma(X)\subseteq X$
+for all $\sigma\in\operatorname{End}(K)$. With $\Psi$ as above, put
+\[
+ X':=\bigl\{\mathbf z\in K^m:\ K\models\exists u,b\ \bigl(u^q\ne u\ \land\ m(u,b)=0\ \land\
+ \Psi(\mathbf z,u,b)\bigr)\bigr\}.
+\]
+This is a pure existential $\mathcal L_{\mathrm{ring}}$-definition: $q$ is a fixed integer, $m$ has
+coefficients in $\mathbb F_p$ (integers), and $\Psi$, $\phi_{p,g}$ and $E$ (with $T$ replaced by the variable
+$u$) are parameter-free.
+
+$X\subseteq X'$: take $u=t$ and $b=a$.
+
+$X'\subseteq X$: let $\mathbf z\in X'$ with witnesses $u,b,\mathbf c,\mathbf s,\mathbf y$.
+\begin{itemize}
+\item Since $u\notin\mathbb F_q$, $u$ is transcendental over $\mathbb F_p$. So $T\mapsto u$ gives an
+isomorphism $\mathbb F_p(T)\cong\mathbb F_p(u)$, and $m(u,Y)$ is irreducible over $\mathbb F_p(u)$.
+\item Hence $t\mapsto u$, $a\mapsto b$ extends to a field embedding
+$\sigma:K=\mathbb F_p(t,a)\to\mathbb F_p(u,b)\subseteq K$.
+\item By the curve case, $\mathbf c,\mathbf s,\mathbf y\in\mathbb F_p[u]$. Write them as
+$\mathbf c=\mathbf C(u)$, $\mathbf s=\mathbf S(u)$, $\mathbf y=\mathbf Y(u)$ with polynomial tuples
+$\mathbf C,\mathbf S,\mathbf Y$ over $\mathbb F_p$. Applying the inverse isomorphism
+$\mathbb F_p[u]\to\mathbb F_p[T]$ to $E(\mathbf c,\mathbf s,\mathbf y,u)=0$ gives
+$E(\mathbf C,\mathbf S,\mathbf Y,T)=0$, and $S^{(j)}\ne0$ since $s^{(j)}\ne0$. So $(\mathbf C,\mathbf S)\in\widetilde X$,
+and therefore $\mathbf z^\circ:=(\Gamma(C^{(j)},S^{(j)}))_j\in X$.
+\item Finally, $\sigma(z^\circ_j)=\sum_i C^{(j)}_i(u)b^i/S^{(j)}(u)=z_j$. So $\mathbf z=\sigma(\mathbf z^\circ)\in
+\sigma(X)\subseteq X$.
+\end{itemize}
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}
+\item Only forward stability $\sigma(X)\subseteq X$ is used; endomorphisms need not be surjective (for
+instance Frobenius $x\mapsto x^p$ is not).
+\item For $q\equiv3\bmod4$, Theorem~\ref{thm:C}(1) was proved by Pasten and Vidaux
+\cite[Thm.~1.3]{PV26} by a different route (a Pheidas predicate for $\mathbb F_q(t)$ and a
+Diophantine definition of $\mathbb F_q(t)$ in $K$).
+\item For $K=\mathbb F_q(t)$ both parts are due to Fehm \cite[Cor.~1.3]{Feh26}; our argument follows his
+Cor.~1.3(b) with the primitive element $b$ added.
+\item For number fields, the DPRM property follows from the Diophantine definition of $\mathbb Z$
+\cite{JR26a,BB26b}. Hence every global field has the DPRM property.
+\end{enumerate}
+\end{remark}
+
+\subsection{Arbitrary constant fields}\label{sec:corD}
+
+\begin{corollary}\label{cor:D}
+Let $F$ be any field of characteristic $p>0$, let $L$ be a finitely generated extension of $F$ with
+$\operatorname{trdeg}(L/F)\ge1$, and let $u\in L$ be transcendental over $F$. Then:
+\begin{enumerate}
+\item $\mathbb F_p[u]$ is existentially definable in $L$ with parameter $u$, by $\phi_{p,g}(x,u)$ for some
+$g=g(L,F)$;
+\item the existential theory of $L$ in $\mathcal L_{\mathrm{ring}}\cup\{u\}$ is undecidable: no algorithm decides,
+for $f\in\mathbb Z[u][X_1,\dots,X_n]$, whether $f$ has a zero in $L^n$.
+\end{enumerate}
+In particular, this holds for the function field of every curve, of every genus, over every algebraically
+closed field of characteristic $p$.
+\end{corollary}
+
+\begin{proof}
+(1) For $\operatorname{trdeg}(L/F)=1$: let $\bar F$ be an algebraic closure of $F$ in a field containing $L$. Then
+$L\bar F$ is the function field of a curve of some genus $g$ over the algebraically closed field $\bar F$, and
+$u\notin\bar F$. If $L\models\phi_{p,g}(x,u)$, then $L\bar F\models\phi_{p,g}(x,u)$, because existential formulas
+pass to overfields. Theorem~\ref{thm:curve} over $\bar F$ then gives $x\in\mathbb F_p[u]$. Conversely, for
+$x\in\mathbb F_p[u]$ the witnesses lie in $\mathbb F_p(u)\subseteq L$.
+
+For $\operatorname{trdeg}(L/F)\ge2$, use the base-change argument of Remark~\ref{rem:upward} with $k_0=F$. It
+gives $g=\max_ig_i$.
+
+(2) Since $u$ is transcendental over $\mathbb F_p$, $T\mapsto u$ is an isomorphism
+$\mathbb F_p[T]\cong\mathbb F_p[u]$. Relativizing an existential $\mathcal L_{\mathrm{ring}}(T)$-sentence over
+$\mathbb F_p[T]$ to $\phi_{p,g}(\cdot,u)$, with $T$ replaced by $u$, gives an existential
+$\mathcal L_{\mathrm{ring}}(u)$-sentence. It holds in $L$ if and only if the original holds in $\mathbb F_p[T]$.
+This is a computable reduction from the existential theory of $\mathbb F_p[T]$ with $T$ named, which is
+undecidable by Denef \cite{Den79} (see also \cite{Dem07}).
+
+It remains to reduce existential $\mathcal L_{\mathrm{ring}}(u)$-sentences to single equations
+$f=0$ with $f\in\mathbb Z[u][X_1,\dots,X_n]$, computably.
+\begin{itemize}
+\item Put the matrix in disjunctive normal form.
+\item Replace each inequation $h\ne0$ by $\exists y\,(hy-1=0)$.
+\item Replace each disjunction $h_1=0\lor h_2=0$ by $h_1h_2=0$.
+\item For conjunctions, fix a discrete valuation $v$ of $L$, trivial on $F$, with $v(u)\ne0$. One exists: extend the
+$u$-adic valuation of $F(u)$ to the finitely generated extension $L$, for instance via a divisorial valuation on a
+normal model. Fix an integer $m>|v(u)|$. Then for all $h_1,h_2\in L$,
+\[
+ h_1^m-u\,h_2^m=0\iff h_1=h_2=0 .
+\]
+Indeed, if $h_2\ne0$ then $h_1\ne0$, and $m\bigl(v(h_1)-v(h_2)\bigr)=v(u)$, which contradicts $0<|v(u)|<m$. If
+$h_2=0$, then $h_1=0$. Iterate this over the conjuncts.
+\end{itemize}
+The integer $m$ depends only on $(L,u)$, not on the sentence, so the whole reduction is computable. The resulting
+polynomial has coefficients in $\mathbb Z[u]$.
+\end{proof}
+
+\begin{remark}[Relation to the literature]\label{rem:corD-lit}
+\begin{itemize}
+\item \emph{Base with no algebraically closed subfield.} Eisentr\"ager--Shlapentokh \cite{ES17} proved
+undecidability with a suitable finitely generated coefficient ring. Daans \cite[Thm.~1.4]{Daa25} sharpened this to
+coefficients $\mathbb Z[t]$ for \emph{any} $t$ transcendental over the base.
+\item \emph{Rational function fields.} Fehm \cite[Cor.~1.6]{Feh26} treats $F(t)$ for every field $F$ of positive
+characteristic, with the rational generator $t$ named. This answers Daans's \cite[Question~1.6]{Daa25} on
+$\mathrm{Th}_\exists(\overline{\mathbb F}_p(t),\mathbb Z[t])$.
+\item \emph{Transcendence degree $\ge2$ over algebraically closed constants.} Eisentr\"ager \cite[Thm.~1.1]{Eis12}
+covers all such function fields in odd characteristic, with two chosen coefficient parameters. Earlier, the purely
+transcendental case $\overline{\mathbb F}_p(t_1,t_2)$ was attributed to Kim and Roush (see \cite[p.~3]{Daa25} and
+\cite{Eis12}).
+\item \emph{Global and certain large bases.} Becher, Daans and Dittmann \cite[Thm.~II, Cor.~9.13]{BDD25} treat
+function fields in one variable over a global field, or over a large field $K$ such that $K(\sqrt{-1})$ has a
+separable extension of even degree, with a suitable finitely generated coefficient field. This includes some bases
+containing an algebraically closed subfield, such as $k((t))$. It never includes an algebraically closed base,
+since then $K(\sqrt{-1})=K$ has no proper finite extension.
+\end{itemize}
+For the remaining case, Eisentr\"ager and Shlapentokh wrote \cite[Introduction]{ES09}: ``The big open question
+that remains is whether Hilbert's Tenth Problem for a one-variable function field over an algebraically closed
+field of constants is undecidable.''
+
+Corollary~\ref{cor:D} answers this in every genus and every characteristic $p>0$, including $p=2$. None of the
+results above covers a curve of positive genus over an algebraically closed field. The corollary also gives,
+uniformly for every constant field, the coefficient ring $\mathbb Z[u]$ for any $u$ transcendental over $F$.
+Previously this was known only without algebraically closed subfields \cite{Daa25} and for rational function fields
+\cite{Feh26}. Elsewhere the coefficients were a finitely generated ring or field depending on $F$.
+\end{remark}
+
+\begin{remark}[Dependence]\label{rem:corD-dep}
+For $F$ with a transcendental algebraically closed subfield, the proof of Corollary~\ref{cor:D} uses
+Theorem~\ref{thm:curve} over \emph{transcendental} algebraically closed constant fields. That is,
+Proposition~\ref{prop:eval} is used with no finiteness of constants: the pole exclusions are local, Daans's
+$\phi_g$ is valid over every constant field \cite[Lemma~4.2]{Daa25}, the fibre counts take place over the
+algebraically closed constant field, and all witnesses lie in $\mathbb F_p(u)$.
+
+For $F$ algebraic over $\mathbb F_p$, in particular $F=\overline{\mathbb F}_p$ in every genus, Theorem~\ref{thm:curve}
+over finite fields suffices. A function field $L$ of a curve over $F$ is the directed union of function fields of the
+same curve over finite subfields. An existential formula true in $L$ has its witnesses in one of them.
+\end{remark}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\bibitem{BB26a} M.~Bhargava and A.~Burungale, A Diophantine definition of $\Z$ in $\Q$, preprint, arXiv:2611.16130v2, 2026.
+\bibitem{BB26b} A.~Burungale and M.~Bhargava, Hilbert's tenth problem over number fields, preprint, arXiv:2612.08971v2, 2026.
+\bibitem{BDD25} K.~J.~Becher, N.~Daans and P.~Dittmann, Uniform existential definitions of valuations in function fields in one variable, preprint, arXiv:2311.06044v3; to appear in Trans.\ Amer.\ Math.\ Soc.
+\bibitem{Daa25} N.~Daans, Decidability of polynomial equations over function fields in positive characteristic, preprint, arXiv:2509.02290v2, 2025.
+\bibitem{Dem07} J.~Demeyer, Recursively enumerable sets of polynomials over a finite field are Diophantine, Invent.\ Math.\ 170 (2007), 655--670.
+\bibitem{Den79} J.~Denef, The Diophantine problem for polynomial rings of positive characteristic, in: Logic Colloquium '78, North-Holland, 1979, 131--145.
+\bibitem{ES09} K.~Eisentr\"ager and A.~Shlapentokh, Undecidability in function fields of positive characteristic, Int.\ Math.\ Res.\ Not.\ IMRN 2009, doi:10.1093/imrn/rnp079; arXiv:0709.1739.
+\bibitem{Eis12} K.~Eisentr\"ager, Hilbert's tenth problem for function fields of varieties over algebraically closed fields of positive characteristic, Monatsh.\ Math.\ 168 (2012), 1--16.
+\bibitem{ES17} K.~Eisentr\"ager and A.~Shlapentokh, Hilbert's tenth problem over function fields of positive characteristic not containing the algebraic closure of a finite field, J.\ Eur.\ Math.\ Soc.\ 19 (2017), 2103--2138.
+\bibitem{Feh26} A.~Fehm, Existential definability in $\F_p(t)$, preprint, arXiv:2612.11560v1, 2026.
+\bibitem{FptB} Existential pole predicates in $\F_p(t)$ (companion to \cite{Feh26}), project repository github.com/Arno-Fehm/Fpt, commit 2eb38d7, 2026.
+\bibitem{Hartshorne} R.~Hartshorne, Algebraic Geometry, Graduate Texts in Mathematics 52, Springer, 1977.
+\bibitem{Jouanolou} J.-P.~Jouanolou, Th\'eor\`emes de Bertini et applications, Progress in Mathematics 42, Birkh\"auser, 1983.
+\bibitem{JR26a} M.~Jaswal and J.~Ryan, Hilbert's tenth problem over every number field, preprint, hexagon:2612.01489v2, 2026.
+\bibitem{JR26b} M.~Jaswal and J.~Ryan, The constant field is Diophantine in every finitely generated field of characteristic zero, preprint, hexagon:2612.03500v1, 2026.
+\bibitem{KP16} J.~Koenigsmann, H.~Pasten, A.~Shlapentokh and X.~Vidaux (organizers), Definability and decidability problems in number theory, Oberwolfach Rep.\ 13 (2016), Report 49/2016, 2793--2866.
+\bibitem{KR92} K.~H.~Kim and F.~W.~Roush, Diophantine unsolvability for function fields over certain infinite fields of characteristic $p$, J.\ Algebra 152 (1992), 230--239.
+\bibitem{Ope26} OpenAI, Hilbert's tenth problem over the rational numbers, preprint, 2026.
+\bibitem{Phe91} T.~Pheidas, Hilbert's tenth problem for fields of rational functions over finite fields, Invent.\ Math.\ 103 (1991), 1--8.
+\bibitem{Pas22} H.~Pasten, Notes on the DPRM property for listable structures, J.\ Symbolic Logic 87 (2022), 273--312.
+\bibitem{PPV14} H.~Pasten, T.~Pheidas and X.~Vidaux, Uniform existential interpretation of arithmetic in rings of functions of positive characteristic, Invent.\ Math.\ 196 (2014), 453--484.
+\bibitem{PV26} H.~Pasten and X.~Vidaux, Diophantine sets over global function fields, preprint, arXiv:2611.31218, 2026.
+\bibitem{Sun26} Z.-W.~Sun, Diophantine representations over global fields with three unknowns, preprint, arXiv:2612.28072, 2026.
+\bibitem{Vid94} C.~R.~Videla, Hilbert's tenth problem for rational function fields in characteristic 2, Proc.\ Amer.\ Math.\ Soc.\ 120 (1994), 249--253.
+\end{thebibliography}
+\end{document}
