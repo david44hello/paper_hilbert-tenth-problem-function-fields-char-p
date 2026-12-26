@@ -1,0 +1,64 @@
+\newcommand{\GenusIcon}[2]{%
+  \begin{scope}[shift={#1}]
+  \ifnum#2=0
+    \shade[ball color=black!10] (0,0) circle (0.23);
+    \draw[ink,line width=.45pt] (0,0) circle (0.23);
+  \else
+    \pgfmathsetmacro{\hw}{0.21*#2}
+    \pgfmathsetmacro{\cs}{(#2-1)*0.21}
+    \draw[ink,line width=.45pt,fill=black!7]
+      plot[domain=-\hw+0.02:\hw-0.02,samples=60,smooth] (\x,{0.17+0.04*cos(deg((\x+\cs)*6.2832/0.42))})
+      to[out=-25,in=25,looseness=1.9] (\hw-0.02,-0.13)
+      -- plot[domain=\hw-0.02:-\hw+0.02,samples=60,smooth] (\x,{-0.17-0.04*cos(deg((\x+\cs)*6.2832/0.42))})
+      to[out=155,in=205,looseness=1.9] cycle;
+    \foreach \jj in {1,...,#2}{
+      \pgfmathsetmacro{\cx}{(\jj-(#2+1)/2)*0.42}
+      \draw[ink,line width=.45pt] (\cx-0.115,0.035) to[bend right=55] (\cx+0.115,0.035);
+      \draw[ink,line width=.45pt] (\cx-0.08,-0.002) to[bend left=50] (\cx+0.08,-0.002);
+    }
+  \fi
+  \end{scope}}
+\newcommand{\ConstantFieldPanel}[1]{%
+  \fill[greenpriorfill] (0,0) rectangle (12.2,2.1);
+  \fill[greenpriorfill] (0,2.1) rectangle (2.2,4.2);
+  \ifnum#1=0
+    \fill[grayopen] (2.2,2.1) rectangle (12.2,4.2);
+    \fill[pattern=north east lines,pattern color=greenprior!60] (2.2,2.1) rectangle (12.2,3.15);
+    \draw[grayopenedge,line width=.5pt] (2.2,3.15) -- (12.2,3.15);
+  \else
+    \fill[greenprovedfill] (2.2,2.1) rectangle (12.2,4.2);
+    \draw[greenproved,line width=1.4pt] (12.2,2.1) -- (2.2,2.1) -- (2.2,4.2);
+  \fi
+  \draw[-{Stealth[length=5pt]},ink,line width=.7pt] (0,0) -- (12.8,0);
+  \draw[-{Stealth[length=5pt]},ink,line width=.7pt] (0,0) -- (0,4.65);
+  \foreach \yy in {1.05,2.1,3.15,4.2} \draw[ink,line width=.6pt] (0,\yy) -- (-0.1,\yy);
+  \foreach \gg in {0,...,4}{
+    \draw[ink,line width=.6pt] (1.1+2.2*\gg,0) -- (1.1+2.2*\gg,-0.09);
+    \node[font=\small] at (1.1+2.2*\gg,-0.32) {$\gg$};
+    \GenusIcon{(1.1+2.2*\gg,-0.86)}{\gg}
+  }
+  \node[font=\small] at (11.65,-0.32) {$\cdots$};
+  \node[font=\small,anchor=west] at (11.8,-0.9) {genus};
+  \node[left,align=right,font=\small] at (-0.12,0.525) {finite};
+  \node[left,align=right,font=\small] at (-0.12,1.575) {infinite, with no algebr.\\[-1pt]closed subfield};
+  \node[left,align=right,font=\small] at (-0.12,2.625) {not algebr.\ closed, with an\\[-1pt]algebr.\ closed subfield};
+  \node[left,align=right,font=\small] at (-0.12,3.675) {algebraically closed};
+  \node[left,font=\small\itshape] at (-0.12,4.5) {constant field $k_0$ ($\operatorname{char}>0$)};
+}
+\begin{tikzpicture}[x=0.89cm,y=0.90cm]
+  \begin{scope}
+    \node[anchor=west,font=\bfseries] at (-4.7,5.3) {(a) Previously known};
+    \ConstantFieldPanel{0}
+    \node[align=center] at (7.2,1.05) {undecidable in every genus\\{\small\cite{Daa25,Eis03,ES17,Phe91,Shl96,Vid94}}};
+    \node[align=center] at (1.1,3.15) {\footnotesize undecidable\\{\small\cite{Feh26}}};
+    \node[fill=grayopen,inner sep=2.5pt] at (7.2,2.625) {undecidable for some $k_0$ only {\small\cite{BDD25,Daa26,Eis12}}};
+    \node at (7.2,3.675) {\textbf{open}: ``the big open question that remains'' {\small\cite{ES09}}};
+  \end{scope}
+  \begin{scope}[yshift=-6.75cm]
+    \node[anchor=west,font=\bfseries] at (-4.7,5.3) {(b) This paper};
+    \ConstantFieldPanel{1}
+    \node at (7.2,1.05) {undecidable in every genus};
+    \node[align=center] at (1.1,3.15) {\footnotesize undecidable};
+    \node[font=\large\bfseries,align=center] at (7.2,3.15) {undecidable in every genus,\\for every constant field\\{\normalsize\mdseries(Theorem~D)}};
+  \end{scope}
+\end{tikzpicture}

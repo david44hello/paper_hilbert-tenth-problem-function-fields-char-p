@@ -1,0 +1,40 @@
+\newcommand{\HalfDot}[2]{%
+  \filldraw[draw=greenprior,fill=white,line width=.8pt] (#1,#2) circle[radius=3.2pt];
+  \begin{scope}\clip (#1-0.4,#2-0.4) rectangle (#1,#2+0.4); \fill[greenprior] (#1,#2) circle[radius=3.2pt];\end{scope}}
+\newcommand{\DprmAxes}{%
+  \draw[-{Stealth[length=5pt]},ink,line width=.7pt] (0.2,-0.6) -- (19.3,-0.6);
+  \draw[-{Stealth[length=5pt]},ink,line width=.7pt] (0.2,-0.6) -- (0.2,4.95);
+  \foreach \gg in {0,...,4}{\draw[ink,line width=.6pt] (0.2,\gg) -- (0.05,\gg); \node[left,font=\small] at (0.05,\gg) {$\gg$};}
+  \foreach \qq [count=\ii] in {2,3,4,5,7,8,9,11,13,16,17,19,23,25,27,29,31,32}{
+    \draw[ink,line width=.6pt] (\ii,-0.6) -- (\ii,-0.72); \node[below,font=\small] at (\ii,-0.7) {$\qq$};}
+  \node[font=\small,anchor=west] at (18.95,-1.02) {$q$};
+  \node[font=\small,rotate=90] at (-0.95,2) {genus of $K$};}
+\begin{tikzpicture}[x=0.79cm,y=0.74cm]
+  \begin{scope}
+    \node[anchor=west,font=\bfseries] at (-1.35,5.75) {(a) Previously known};
+    \fill[greenpriorfill,rounded corners=3pt] (0.55,-0.45) rectangle (18.45,0.45);
+    \foreach \ii in {2,5,8,12,13,15,17} \fill[greenpriorfill,rounded corners=3pt] (\ii-0.42,0.55) rectangle (\ii+0.42,4.5);
+    \DprmAxes
+    \foreach \ii in {1,...,18} \filldraw[draw=greenprior,fill=greenprior,line width=.8pt] (\ii,0) circle[radius=3.2pt];
+    \foreach \ii in {1,3,4,6,7,9,10,11,14,16,18} \foreach \gg in {1,...,4}
+      \filldraw[draw=grayopenedge,fill=grayopen,line width=.8pt] (\ii,\gg) circle[radius=3.2pt];
+    \foreach \ii in {2,5,8,12,13,15,17} \foreach \gg in {1,...,4} {\HalfDot{\ii}{\gg}}
+  \end{scope}
+  \begin{scope}[yshift=-1.62cm]
+    \filldraw[draw=greenprior,fill=greenprior,line width=.8pt] (0.6,0) circle[radius=3.2pt];
+    \node[anchor=west,font=\small] at (0.8,0) {\strut with and without parameters \cite{Feh26}};
+    \HalfDot{8.15}{0}
+    \node[anchor=west,font=\small] at (8.35,0) {\strut with parameters only \cite{PV26}};
+    \filldraw[draw=grayopenedge,fill=grayopen,line width=.8pt] (14.7,0) circle[radius=3.2pt];
+    \node[anchor=west,font=\small] at (14.9,0) {\strut open};
+  \end{scope}
+  \begin{scope}[yshift=-7.0cm]
+    \node[anchor=west,font=\bfseries] at (-1.35,5.75) {(b) This paper: every $q$ and every genus, with and without parameters};
+    \fill[greenprovedfill,rounded corners=3pt] (0.55,0.55) rectangle (18.45,4.5);
+    \fill[greenpriorfill,rounded corners=3pt] (0.55,-0.45) rectangle (18.45,0.45);
+    \DprmAxes
+    \foreach \ii in {1,...,18} \filldraw[draw=greenprior,fill=greenprior,line width=.8pt] (\ii,0) circle[radius=3.2pt];
+    \foreach \ii in {1,...,18} \foreach \gg in {1,...,4}
+      \filldraw[draw=greenproved,fill=greenproved,line width=.8pt] (\ii,\gg) circle[radius=3.4pt];
+  \end{scope}
+\end{tikzpicture}
