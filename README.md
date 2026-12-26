@@ -1,9 +1,9 @@
 # Hilbert's Tenth Problem Is Undecidable for Every Function Field of Positive Characteristic
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-26)  
+**Version:** `v5` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/TLLYN.CMGBA  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25647953  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25670541  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25385948  
 **Hexagon Math:** https://hexagonmath.org/2612.04094
 
@@ -11,10 +11,14 @@
 
 We prove that Hilbert's tenth problem has a negative answer, that is, no algorithm decides which polynomial equations have a solution, for the function field of every curve, of every genus, over every algebraically closed field of positive characteristic, with coefficients in ℤ[t] for any nonconstant function t. Eisenträger and Shlapentokh had called this case the big open question that remains. More generally, we prove the same for every function field, in any finite number of variables, over any field of positive characteristic, with t transcendental over the base field. The proof extends a recent theorem on rational function fields to curves of arbitrary genus. We also show that the existential theory of every infinite finitely generated field of positive characteristic is undecidable in the language of rings, without parameters, and that in every global function field the sets that are Diophantine with parameters are exactly the computably enumerable ones. Both were known in special cases.
 
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_hilbert-tenth-problem-function-fields-char-p/tree/main/lean
+
 ## Contents
 
-- `paper/hilbert_tenth_problem_function_fields_char_p_v4.pdf`: the paper (v4, 20 pages).
-- `paper/hilbert_tenth_problem_function_fields_char_p_v4.tex`: its LaTeX source.
+- `paper/hilbert_tenth_problem_function_fields_char_p_v5.pdf`: the paper (v5, 20 pages).
+- `paper/hilbert_tenth_problem_function_fields_char_p_v5.tex`: its LaTeX source.
 - `paper/fig/fig_constants.tex, paper/fig/fig_dprm.tex`: the figures.
 - `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
